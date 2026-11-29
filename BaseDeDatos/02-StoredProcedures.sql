@@ -203,3 +203,21 @@ BEGIN
     END
 END
 GO
+
+CREATE PROCEDURE EliminarGrupo
+    @IdGrupo INT,
+    @IdUsuario INT
+AS
+BEGIN
+    IF EXISTS (SELECT * FROM Grupos WHERE IdGrupo = @IdGrupo AND IdUsuarioResponsable = @IdUsuario)
+    BEGIN
+        DECLARE @IdAdultoMayor INT
+
+        SELECT @IdAdultoMayor = IdAdultoMayor FROM Grupos WHERE IdGrupo = @IdGrupo
+
+        DELETE FROM Miembros WHERE IdGrupo = @IdGrupo
+        DELETE FROM Grupos WHERE IdGrupo = @IdGrupo
+        DELETE FROM AdultosMayores WHERE IdAdultoMayor = @IdAdultoMayor
+    END
+END
+GO
