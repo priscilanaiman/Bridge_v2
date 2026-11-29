@@ -1,0 +1,34 @@
+@{
+    ViewData["Title"] = "Transferir responsable";
+    Layout = "_LayoutGrupo";
+}
+
+<div class="page-head">
+    <div class="grow">
+        <div class="eyebrow">Grupo de @ViewBag.Grupo.Nombre @ViewBag.Grupo.Apellido</div>
+        <h1 class="page-title">Transferir responsable</h1>
+    </div>
+</div>
+<form class="card wizard-card" action='@Url.Action("ConfirmarTransferencia", "Grupos")' method="post">
+    <input type="hidden" name="id" value="@ViewBag.Grupo.IdGrupo">
+    <input type="hidden" name="idUsuarioMiembro" value="@ViewBag.NuevoResponsable.IdUsuario">
+    <div class="miembro">
+        <span class="avatar fondo-verde-agua" aria-hidden="true">@ViewBag.NuevoResponsable.Iniciales</span>
+        <span class="grupo-datos">
+            <strong>@ViewBag.NuevoResponsable.Nombre @ViewBag.NuevoResponsable.Apellido</strong>
+            <small>@ViewBag.NuevoResponsable.Rol</small>
+        </span>
+    </div>
+    <h2 class="section-title">¿Querés que @ViewBag.NuevoResponsable.Nombre sea responsable del grupo?</h2>
+    <div class="alert warn">
+        <span class="icon-badge warn"><span class="icono icono-escudo" aria-hidden="true"></span></span>
+        <div class="grow">
+            <h3>Vas a dejar de administrar el grupo</h3>
+            <p class="small">Vas a seguir en el grupo como miembro, con tu mismo rol, pero solo @ViewBag.NuevoResponsable.Nombre va a poder agregar o quitar personas, cambiar roles y editar los datos de @ViewBag.Grupo.Nombre. Para volver a ser responsable, @ViewBag.NuevoResponsable.Nombre te lo tiene que transferir.</p>
+        </div>
+    </div>
+    <div class="actions separados acciones-formulario">
+        <a class="btn ghost" href='@Url.Action("Miembros", "Grupos", new { id = ViewBag.Grupo.IdGrupo })'>Cancelar</a>
+        <button class="btn" type="submit">Confirmar</button>
+    </div>
+</form>

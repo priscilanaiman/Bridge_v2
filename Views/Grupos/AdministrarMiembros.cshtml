@@ -54,6 +54,7 @@
                     </select>
                     <button class="btn sm secondary" type="submit">Guardar</button>
                 </form>
+                <a class="btn sm ghost" href='@Url.Action("TransferirResponsable", "Grupos", new { id = ViewBag.Grupo.IdGrupo, idUsuarioMiembro = miembro.IdUsuario })'><span class="icono icono-escudo icono-sm" aria-hidden="true"></span> Hacer responsable</a>
                 <form action='@Url.Action("QuitarMiembro", "Grupos")' method="post">
                     <input type="hidden" name="id" value="@ViewBag.Grupo.IdGrupo">
                     <input type="hidden" name="idUsuarioMiembro" value="@miembro.IdUsuario">

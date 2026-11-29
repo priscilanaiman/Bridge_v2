@@ -202,4 +202,19 @@ public class BD
         }
         return registrosAfectados > 0;
     }
+
+    public bool TransferirResponsable(int idGrupo, int idUsuario, int idUsuarioNuevoResponsable)
+    {
+        int registrosAfectados = 0;
+        using (SqlConnection connection = new SqlConnection(_connectionString))
+        {
+            string storedProcedure = "TransferirResponsable";
+            registrosAfectados = connection.Execute(
+                storedProcedure,
+                new { IdGrupo = idGrupo, IdUsuario = idUsuario, IdUsuarioNuevoResponsable = idUsuarioNuevoResponsable },
+                commandType: CommandType.StoredProcedure
+            );
+        }
+        return registrosAfectados > 0;
+    }
 }

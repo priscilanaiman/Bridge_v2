@@ -288,6 +288,47 @@ public class GruposController : Controller
         return RedirectToAction("Miembros", new { id = grupo.IdGrupo });
     }
 
+    public IActionResult TransferirResponsable(int id, int idUsuarioMiembro)
+    {
+        string? idUsuario = HttpContext.Session.GetString("IdUsuario");
+        string? nombreUsuario = HttpContext.Session.GetString("Nombre");
+        if (idUsuario == null || nombreUsuario == null)
+        {
+            return RedirectToAction("Login", "Sesiones");
+        }
+
+        Grupo? grupo = _bd.ObtenerGrupo(id, int.Parse(idUsuario));
+        if (grupo == null)
+        {
+            return RedirectToAction("Index", "Inicio");
+        }
+
+        Miembro? nuevoResponsable = _bd.ObtenerMiembro(grupo.IdGrupo, idUsuarioMiembro);
+        bool esResponsable = grupo.IdUsuarioResponsable == int.Parse(idUsuario);
+        if (!esResponsable || nuevoResponsable == null || idUsuarioMiembro == int.Parse(idUsuario))
+        {
+            return RedirectToAction("Miembros", new { id = grupo.IdGrupo });
+        }
+
+        CargarUsuarioEnLaVista(nombreUsuario);
+        ViewBag.Grupo = grupo;
+        ViewBag.NuevoResponsable = nuevoResponsable;
+        return View();
+    }
+
+    [HttpPost]
+    public IActionResult ConfirmarTransferencia(int id, int idUsuarioMiembro)
+    {
+        string? idUsuario = HttpContext.Session.GetString("IdUsuario");
+        if (idUsuario == null)
+        {
+            return RedirectToAction("Login", "Sesiones");
+        }
+
+        _bd.TransferirResponsable(id, int.Parse(idUsuario), idUsuarioMiembro);
+        return RedirectToAction("Miembros", new { id = id });
+    }
+
     [HttpPost]
     public IActionResult Salir(int id)
     {
