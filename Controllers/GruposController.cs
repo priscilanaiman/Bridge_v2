@@ -102,6 +102,6 @@ public class GruposController : Controller
     private void CargarUsuarioEnLaVista(string nombreUsuario)
     {
         ViewBag.Nombre = nombreUsuario;
-        ViewBag.Iniciales = nombreUsuario.Substring(0, 1).ToUpper();
+        ViewBag.Iniciales = HttpContext.Session.GetString("Iniciales");
     }
 }

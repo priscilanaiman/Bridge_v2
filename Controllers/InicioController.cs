@@ -17,7 +17,7 @@ public class InicioController : Controller
         }
 
         ViewBag.Nombre = nombre;
-        ViewBag.Iniciales = nombre.Substring(0, 1).ToUpper();
+        ViewBag.Iniciales = HttpContext.Session.GetString("Iniciales");
 
         List<Grupo> grupos = _bd.ObtenerMisGrupos(int.Parse(idUsuario));
         if (grupos.Count == 0)

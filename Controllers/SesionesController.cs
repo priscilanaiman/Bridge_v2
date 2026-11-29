@@ -94,5 +94,6 @@ public class SesionesController : Controller
     {
         HttpContext.Session.SetString("IdUsuario", usuario.IdUsuario.ToString());
         HttpContext.Session.SetString("Nombre", usuario.Nombre);
+        HttpContext.Session.SetString("Iniciales", usuario.Iniciales);
     }
 }

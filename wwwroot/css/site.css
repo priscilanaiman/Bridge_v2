@@ -1,3 +1,15 @@
+@font-face { font-family: "League Spartan"; font-weight: 300; font-style: normal; font-display: block; src: url("../fonts/LeagueSpartan-Light.woff2") format("woff2"); }
+@font-face { font-family: "League Spartan"; font-weight: 400; font-style: normal; font-display: block; src: url("../fonts/LeagueSpartan-Regular.woff2") format("woff2"); }
+@font-face { font-family: "League Spartan"; font-weight: 500; font-style: normal; font-display: block; src: url("../fonts/LeagueSpartan-Medium.woff2") format("woff2"); }
+@font-face { font-family: "League Spartan"; font-weight: 600; font-style: normal; font-display: block; src: url("../fonts/LeagueSpartan-SemiBold.woff2") format("woff2"); }
+@font-face { font-family: "League Spartan"; font-weight: 700; font-style: normal; font-display: block; src: url("../fonts/LeagueSpartan-Bold.woff2") format("woff2"); }
+@font-face { font-family: "League Spartan"; font-weight: 800; font-style: normal; font-display: block; src: url("../fonts/LeagueSpartan-ExtraBold.woff2") format("woff2"); }
+@font-face { font-family: "Montserrat"; font-weight: 300; font-style: normal; font-display: block; src: url("../fonts/Montserrat-Light.woff2") format("woff2"); }
+@font-face { font-family: "Montserrat"; font-weight: 400; font-style: normal; font-display: block; src: url("../fonts/Montserrat-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Montserrat"; font-weight: 500; font-style: normal; font-display: block; src: url("../fonts/Montserrat-Medium.woff2") format("woff2"); }
+@font-face { font-family: "Montserrat"; font-weight: 600; font-style: normal; font-display: block; src: url("../fonts/Montserrat-SemiBold.woff2") format("woff2"); }
+@font-face { font-family: "Montserrat"; font-weight: 700; font-style: normal; font-display: block; src: url("../fonts/Montserrat-Bold.woff2") format("woff2"); }
+
 :root {
   --brand-teal: #00A8A6;
   --brand-cyan: #00AED8;
@@ -87,7 +99,7 @@ p { margin: 0; }
 .me { margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 10px; border-top: 1px solid var(--line); }
 .me small { display: block; color: var(--muted); font-size: 12px; }
 
-.avatar { width: 36px; height: 36px; border-radius: 50%; display: inline-grid; place-items: center; color: #fff; font-weight: 700; font-size: 13px; flex: none; font-family: var(--font-display); letter-spacing: .02em; }
+.avatar { width: 36px; height: 36px; border-radius: 50%; display: inline-grid; place-items: center; color: #fff; font-weight: 700; font-size: 13px; flex: none; font-family: var(--font-body); letter-spacing: 0; line-height: 1; }
 .avatar.lg { width: 64px; height: 64px; font-size: 22px; }
 .avatar.sm { width: 28px; height: 28px; font-size: 11px; }
 .avatar.agent { background: var(--grad); }
