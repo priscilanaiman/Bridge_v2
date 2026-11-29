@@ -97,4 +97,109 @@ public class BD
         }
         return miembros;
     }
+
+    public Miembro? ObtenerResponsableDelGrupo(int idGrupo)
+    {
+        Miembro? responsable = null;
+        using (SqlConnection connection = new SqlConnection(_connectionString))
+        {
+            string storedProcedure = "ObtenerResponsableDelGrupo";
+            responsable = connection.QueryFirstOrDefault<Miembro>(
+                storedProcedure,
+                new { IdGrupo = idGrupo },
+                commandType: CommandType.StoredProcedure
+            );
+        }
+        return responsable;
+    }
+
+    public Miembro? ObtenerMiembro(int idGrupo, int idUsuario)
+    {
+        Miembro? miembro = null;
+        using (SqlConnection connection = new SqlConnection(_connectionString))
+        {
+            string storedProcedure = "ObtenerMiembro";
+            miembro = connection.QueryFirstOrDefault<Miembro>(
+                storedProcedure,
+                new { IdGrupo = idGrupo, IdUsuario = idUsuario },
+                commandType: CommandType.StoredProcedure
+            );
+        }
+        return miembro;
+    }
+
+    public List<Miembro> ObtenerOtrosMiembrosDelGrupo(int idGrupo, int idUsuario)
+    {
+        List<Miembro> miembros = new List<Miembro>();
+        using (SqlConnection connection = new SqlConnection(_connectionString))
+        {
+            string storedProcedure = "ObtenerOtrosMiembrosDelGrupo";
+            miembros = connection.Query<Miembro>(
+                storedProcedure,
+                new { IdGrupo = idGrupo, IdUsuario = idUsuario },
+                commandType: CommandType.StoredProcedure
+            ).ToList();
+        }
+        return miembros;
+    }
+
+    public Usuario? ObtenerUsuarioPorEmail(string email)
+    {
+        Usuario? usuario = null;
+        using (SqlConnection connection = new SqlConnection(_connectionString))
+        {
+            string storedProcedure = "ObtenerUsuarioPorEmail";
+            usuario = connection.QueryFirstOrDefault<Usuario>(
+                storedProcedure,
+                new { Email = email },
+                commandType: CommandType.StoredProcedure
+            );
+        }
+        return usuario;
+    }
+
+    public bool AgregarMiembroAlGrupo(int idGrupo, int idUsuario, string rol)
+    {
+        int registrosAfectados = 0;
+        using (SqlConnection connection = new SqlConnection(_connectionString))
+        {
+            string storedProcedure = "AgregarMiembroAlGrupo";
+            registrosAfectados = connection.Execute(
+                storedProcedure,
+                new { IdGrupo = idGrupo, IdUsuario = idUsuario, Rol = rol },
+                commandType: CommandType.StoredProcedure
+            );
+        }
+        return registrosAfectados > 0;
+    }
+
+    public bool CambiarRolDelMiembro(int idGrupo, int idUsuario, string rol)
+    {
+        int registrosAfectados = 0;
+        using (SqlConnection connection = new SqlConnection(_connectionString))
+        {
+            string storedProcedure = "CambiarRolDelMiembro";
+            registrosAfectados = connection.Execute(
+                storedProcedure,
+                new { IdGrupo = idGrupo, IdUsuario = idUsuario, Rol = rol },
+                commandType: CommandType.StoredProcedure
+            );
+        }
+        return registrosAfectados > 0;
+    }
+
+    public bool QuitarMiembroDelGrupo(int idGrupo, int idUsuario)
+    {
+        int registrosAfectados = 0;
+        using (SqlConnection connection = new SqlConnection(_connectionString))
+        {
+            string storedProcedure = "QuitarMiembroDelGrupo";
+            registrosAfectados = connection.Execute(
+                storedProcedure,
+                new { IdGrupo = idGrupo, IdUsuario = idUsuario },
+                commandType: CommandType.StoredProcedure
+            );
+        }
+        return registrosAfectados > 0;
+    }
 }
