@@ -215,6 +215,23 @@ public class GruposController : Controller
         return RedirectToAction("Miembros", new { id = grupo.IdGrupo });
     }
 
+    [HttpPost]
+    public IActionResult Salir(int id)
+    {
+        string? idUsuario = HttpContext.Session.GetString("IdUsuario");
+        if (idUsuario == null)
+        {
+            return RedirectToAction("Login", "Sesiones");
+        }
+
+        if (_bd.QuitarMiembroDelGrupo(id, int.Parse(idUsuario)))
+        {
+            HttpContext.Session.Remove("IdGrupo");
+            return RedirectToAction("Index", "Inicio");
+        }
+        return RedirectToAction("Miembros", new { id = id });
+    }
+
     private IActionResult MostrarMiembros(Grupo grupo, int idUsuario, string nombreUsuario)
     {
         CargarUsuarioEnLaVista(nombreUsuario);
@@ -227,7 +244,7 @@ public class GruposController : Controller
         {
             return View("AdministrarMiembros");
         }
-        return RedirectToAction("Ver", new { id = grupo.IdGrupo });
+        return View("Miembros");
     }
 
     private void CargarMiembrosEnLaVista(Grupo grupo, int idUsuario)
