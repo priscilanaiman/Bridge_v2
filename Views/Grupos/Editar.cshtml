@@ -1,0 +1,39 @@
+@{
+    ViewData["Title"] = "Editar datos";
+    Layout = "_LayoutGrupo";
+}
+
+<div class="page-head">
+    <div class="grow">
+        <div class="eyebrow">Grupo de @ViewBag.Grupo.Nombre @ViewBag.Grupo.Apellido</div>
+        <h1 class="page-title">Editar datos</h1>
+        <p class="page-sub">Como responsable, sos quien puede cambiar los datos de la persona que cuidan.</p>
+    </div>
+</div>
+<form class="card wizard-card" action='@Url.Action("Editar", "Grupos")' method="post" novalidate>
+    <input type="hidden" name="id" value="@ViewBag.Grupo.IdGrupo">
+    <h2 class="section-title">Datos de la persona</h2>
+    <div class="form-grid">
+        <div class="field">
+            <label for="gr-nombre">Nombre</label>
+            <input id="gr-nombre" class="input" type="text" name="nombre" value="@ViewBag.NombreAdultoMayor" placeholder="Ej.: Elena">
+        </div>
+        <div class="field">
+            <label for="gr-apellido">Apellido</label>
+            <input id="gr-apellido" class="input" type="text" name="apellido" value="@ViewBag.Apellido" placeholder="Ej.: Martínez">
+        </div>
+    </div>
+    <div class="field">
+        <label for="gr-nacimiento">Fecha de nacimiento</label>
+        <input id="gr-nacimiento" class="input" type="date" name="fechaNacimiento" value="@ViewBag.FechaNacimiento">
+    </div>
+    <div class="field">
+        <label for="gr-condicion">Condición de salud (opcional)</label>
+        <textarea id="gr-condicion" class="input" name="condicionSalud" placeholder="Ej.: Alzheimer leve, hipertensión">@ViewBag.CondicionSalud</textarea>
+    </div>
+    <p class="form-error" role="alert">@ViewBag.Error</p>
+    <div class="actions separados acciones-formulario">
+        <a class="btn ghost" href='@Url.Action("Ver", "Grupos", new { id = ViewBag.Grupo.IdGrupo })'>Cancelar</a>
+        <button class="btn" type="submit">Guardar cambios</button>
+    </div>
+</form>

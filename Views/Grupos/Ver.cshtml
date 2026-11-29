@@ -9,6 +9,7 @@
     <h1 class="hero-title"><span class="thin">Grupo de</span><span class="bold">@ViewBag.Grupo.Nombre @ViewBag.Grupo.Apellido.</span></h1>
     <p class="hero-sub"><strong>@ViewBag.Grupo.Edad años</strong></p>
     <p class="hero-sub">@ViewBag.CondicionSalud</p>
+    <a class="link-btn" href='@Url.Action("Editar", "Grupos", new { id = ViewBag.Grupo.IdGrupo })'>@ViewBag.TextoEditarDatos</a>
     <div class="hero-wave"></div>
     <span class="script">Juntos somos puentes</span>
 </section>

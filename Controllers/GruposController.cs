@@ -29,28 +29,12 @@ public class GruposController : Controller
             return RedirectToAction("Login", "Sesiones");
         }
 
-        string error;
-        if (nombre == null)
-        {
-            error = "Falta el nombre.";
-        }
-        else if (apellido == null)
-        {
-            error = "Falta el apellido.";
-        }
-        else if (fechaNacimiento == null)
-        {
-            error = "Falta la fecha de nacimiento.";
-        }
-        else if (fechaNacimiento.Value >= DateTime.Today)
-        {
-            error = "La fecha de nacimiento tiene que ser anterior a hoy.";
-        }
-        else if (rol == null)
+        string? error = ValidarDatosDelAdultoMayor(nombre, apellido, fechaNacimiento);
+        if (error == null && rol == null)
         {
             error = "Elegí qué sos de la persona.";
         }
-        else
+        if (error == null && nombre != null && apellido != null && fechaNacimiento != null && rol != null)
         {
             int idGrupo = _bd.CrearGrupo(int.Parse(idUsuario), nombre, apellido, fechaNacimiento.Value, condicionSalud, rol);
             return RedirectToAction("Ver", new { id = idGrupo });
@@ -58,6 +42,92 @@ public class GruposController : Controller
 
         CargarUsuarioEnLaVista(nombreUsuario);
         ViewBag.Error = error;
+        CargarDatosDelAdultoMayorEnLaVista(nombre, apellido, fechaNacimiento, condicionSalud);
+        return View();
+    }
+
+    public IActionResult Editar(int id)
+    {
+        string? idUsuario = HttpContext.Session.GetString("IdUsuario");
+        string? nombreUsuario = HttpContext.Session.GetString("Nombre");
+        if (idUsuario == null || nombreUsuario == null)
+        {
+            return RedirectToAction("Login", "Sesiones");
+        }
+
+        Grupo? grupo = _bd.ObtenerGrupo(id, int.Parse(idUsuario));
+        if (grupo == null)
+        {
+            return RedirectToAction("Index", "Inicio");
+        }
+        if (grupo.IdUsuarioResponsable != int.Parse(idUsuario))
+        {
+            return RedirectToAction("Ver", new { id = grupo.IdGrupo });
+        }
+
+        CargarUsuarioEnLaVista(nombreUsuario);
+        ViewBag.Grupo = grupo;
+        CargarDatosDelAdultoMayorEnLaVista(grupo.Nombre, grupo.Apellido, grupo.FechaNacimiento, grupo.CondicionSalud);
+        return View();
+    }
+
+    [HttpPost]
+    public IActionResult Editar(int id, string? nombre, string? apellido, DateTime? fechaNacimiento, string? condicionSalud)
+    {
+        string? idUsuario = HttpContext.Session.GetString("IdUsuario");
+        string? nombreUsuario = HttpContext.Session.GetString("Nombre");
+        if (idUsuario == null || nombreUsuario == null)
+        {
+            return RedirectToAction("Login", "Sesiones");
+        }
+
+        Grupo? grupo = _bd.ObtenerGrupo(id, int.Parse(idUsuario));
+        if (grupo == null)
+        {
+            return RedirectToAction("Index", "Inicio");
+        }
+        if (grupo.IdUsuarioResponsable != int.Parse(idUsuario))
+        {
+            return RedirectToAction("Ver", new { id = grupo.IdGrupo });
+        }
+
+        string? error = ValidarDatosDelAdultoMayor(nombre, apellido, fechaNacimiento);
+        if (error == null && nombre != null && apellido != null && fechaNacimiento != null)
+        {
+            _bd.EditarGrupo(grupo.IdGrupo, int.Parse(idUsuario), nombre, apellido, fechaNacimiento.Value, condicionSalud);
+            return RedirectToAction("Ver", new { id = grupo.IdGrupo });
+        }
+
+        CargarUsuarioEnLaVista(nombreUsuario);
+        ViewBag.Grupo = grupo;
+        ViewBag.Error = error;
+        CargarDatosDelAdultoMayorEnLaVista(nombre, apellido, fechaNacimiento, condicionSalud);
+        return View();
+    }
+
+    private string? ValidarDatosDelAdultoMayor(string? nombre, string? apellido, DateTime? fechaNacimiento)
+    {
+        if (nombre == null)
+        {
+            return "Falta el nombre.";
+        }
+        if (apellido == null)
+        {
+            return "Falta el apellido.";
+        }
+        if (fechaNacimiento == null)
+        {
+            return "Falta la fecha de nacimiento.";
+        }
+        if (fechaNacimiento.Value >= DateTime.Today)
+        {
+            return "La fecha de nacimiento tiene que ser anterior a hoy.";
+        }
+        return null;
+    }
+
+    private void CargarDatosDelAdultoMayorEnLaVista(string? nombre, string? apellido, DateTime? fechaNacimiento, string? condicionSalud)
+    {
         ViewBag.NombreAdultoMayor = nombre;
         ViewBag.Apellido = apellido;
         ViewBag.CondicionSalud = condicionSalud;
@@ -65,7 +135,6 @@ public class GruposController : Controller
         {
             ViewBag.FechaNacimiento = fechaNacimiento.Value.ToString("yyyy-MM-dd");
         }
-        return View();
     }
 
     public IActionResult Ver(int id)
@@ -89,6 +158,10 @@ public class GruposController : Controller
         ViewBag.Responsable = _bd.ObtenerResponsableDelGrupo(grupo.IdGrupo);
         CargarMiembrosEnLaVista(grupo, int.Parse(idUsuario));
         ViewBag.SeccionInicio = "page";
+        if (grupo.IdUsuarioResponsable == int.Parse(idUsuario))
+        {
+            ViewBag.TextoEditarDatos = "Editar datos";
+        }
         if (grupo.CondicionSalud == null)
         {
             ViewBag.CondicionSalud = "Sin condición de salud cargada";

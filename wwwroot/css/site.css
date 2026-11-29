@@ -568,3 +568,4 @@ a.group-btn { color: var(--ink); text-decoration: none; }
 .chip:empty { display: none; }
 .grupo-datos strong .chip { margin-left: 6px; vertical-align: 2px; }
 .btn:disabled { opacity: .45; cursor: default; filter: none; }
+.link-btn:empty { display: none; }

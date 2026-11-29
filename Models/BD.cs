@@ -83,6 +83,21 @@ public class BD
         return grupo;
     }
 
+    public bool EditarGrupo(int idGrupo, int idUsuario, string nombre, string apellido, DateTime fechaNacimiento, string? condicionSalud)
+    {
+        int registrosAfectados = 0;
+        using (SqlConnection connection = new SqlConnection(_connectionString))
+        {
+            string storedProcedure = "EditarGrupo";
+            registrosAfectados = connection.Execute(
+                storedProcedure,
+                new { IdGrupo = idGrupo, IdUsuario = idUsuario, Nombre = nombre, Apellido = apellido, FechaNacimiento = fechaNacimiento, CondicionSalud = condicionSalud },
+                commandType: CommandType.StoredProcedure
+            );
+        }
+        return registrosAfectados > 0;
+    }
+
     public Miembro? ObtenerResponsableDelGrupo(int idGrupo)
     {
         Miembro? responsable = null;
