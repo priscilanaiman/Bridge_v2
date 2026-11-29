@@ -215,6 +215,7 @@ BEGIN
 
         SELECT @IdAdultoMayor = IdAdultoMayor FROM Grupos WHERE IdGrupo = @IdGrupo
 
+        DELETE FROM Mensajes WHERE IdGrupo = @IdGrupo
         DELETE FROM Miembros WHERE IdGrupo = @IdGrupo
         DELETE FROM Grupos WHERE IdGrupo = @IdGrupo
         DELETE FROM AdultosMayores WHERE IdAdultoMayor = @IdAdultoMayor
@@ -251,5 +252,33 @@ AS
 BEGIN
     UPDATE Usuarios SET Contrasena = @ContrasenaNueva
     WHERE IdUsuario = @IdUsuario AND Contrasena = @ContrasenaActual
+END
+GO
+
+CREATE PROCEDURE ObtenerMensajesDelGrupo
+    @IdGrupo INT
+AS
+BEGIN
+    SELECT Mensajes.IdMensaje, Mensajes.IdUsuario, Usuarios.Nombre, Usuarios.Apellido, Miembros.Rol, Mensajes.Texto, Mensajes.FechaHora
+    FROM Mensajes
+    LEFT JOIN Usuarios ON Mensajes.IdUsuario = Usuarios.IdUsuario
+    LEFT JOIN Miembros ON Mensajes.IdGrupo = Miembros.IdGrupo AND Mensajes.IdUsuario = Miembros.IdUsuario
+    WHERE Mensajes.IdGrupo = @IdGrupo
+    ORDER BY Mensajes.FechaHora, Mensajes.IdMensaje
+END
+GO
+
+CREATE PROCEDURE EnviarMensaje
+    @IdGrupo INT,
+    @IdUsuario INT,
+    @Texto NVARCHAR(1000),
+    @FechaHora DATETIME
+AS
+BEGIN
+    IF EXISTS (SELECT * FROM Miembros WHERE IdGrupo = @IdGrupo AND IdUsuario = @IdUsuario)
+    BEGIN
+        INSERT INTO Mensajes (IdGrupo, IdUsuario, Texto, FechaHora)
+        VALUES (@IdGrupo, @IdUsuario, @Texto, @FechaHora)
+    END
 END
 GO

@@ -37,3 +37,12 @@ CREATE TABLE Miembros (
     Rol VARCHAR(20) NOT NULL
 )
 GO
+
+CREATE TABLE Mensajes (
+    IdMensaje INT IDENTITY(1,1) PRIMARY KEY,
+    IdGrupo INT NOT NULL REFERENCES Grupos(IdGrupo),
+    IdUsuario INT REFERENCES Usuarios(IdUsuario),
+    Texto NVARCHAR(1000) NOT NULL,
+    FechaHora DATETIME NOT NULL
+)
+GO
