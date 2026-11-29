@@ -561,3 +561,6 @@ a.group-btn { color: var(--ink); text-decoration: none; }
 .bottomnav .deshabilitado { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--muted); opacity: .6; font-size: 11.5px; font-weight: 600; }
 .miembros { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
 .miembro { display: flex; align-items: center; gap: 12px; }
+.vacio:empty { display: none; }
+.chip:empty { display: none; }
+.grupo-datos strong .chip { margin-left: 6px; vertical-align: 2px; }

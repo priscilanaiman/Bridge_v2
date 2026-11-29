@@ -83,18 +83,6 @@ BEGIN
 END
 GO
 
-CREATE PROCEDURE ObtenerMiembrosDelGrupo
-    @IdGrupo INT
-AS
-BEGIN
-    SELECT Usuarios.Nombre, Usuarios.Apellido, Miembros.Rol
-    FROM Miembros
-    INNER JOIN Usuarios ON Miembros.IdUsuario = Usuarios.IdUsuario
-    WHERE Miembros.IdGrupo = @IdGrupo
-    ORDER BY Usuarios.Nombre
-END
-GO
-
 CREATE PROCEDURE ObtenerResponsableDelGrupo
     @IdGrupo INT
 AS

@@ -83,21 +83,6 @@ public class BD
         return grupo;
     }
 
-    public List<Miembro> ObtenerMiembrosDelGrupo(int idGrupo)
-    {
-        List<Miembro> miembros = new List<Miembro>();
-        using (SqlConnection connection = new SqlConnection(_connectionString))
-        {
-            string storedProcedure = "ObtenerMiembrosDelGrupo";
-            miembros = connection.Query<Miembro>(
-                storedProcedure,
-                new { IdGrupo = idGrupo },
-                commandType: CommandType.StoredProcedure
-            ).ToList();
-        }
-        return miembros;
-    }
-
     public Miembro? ObtenerResponsableDelGrupo(int idGrupo)
     {
         Miembro? responsable = null;

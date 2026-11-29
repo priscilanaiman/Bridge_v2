@@ -86,7 +86,8 @@ public class GruposController : Controller
         HttpContext.Session.SetString("IdGrupo", grupo.IdGrupo.ToString());
         CargarUsuarioEnLaVista(nombreUsuario);
         ViewBag.Grupo = grupo;
-        ViewBag.Miembros = _bd.ObtenerMiembrosDelGrupo(grupo.IdGrupo);
+        ViewBag.Responsable = _bd.ObtenerResponsableDelGrupo(grupo.IdGrupo);
+        CargarMiembrosEnLaVista(grupo, int.Parse(idUsuario));
         ViewBag.SeccionInicio = "page";
         if (grupo.CondicionSalud == null)
         {
@@ -97,6 +98,31 @@ public class GruposController : Controller
             ViewBag.CondicionSalud = grupo.CondicionSalud;
         }
         return View();
+    }
+
+    private void CargarMiembrosEnLaVista(Grupo grupo, int idUsuario)
+    {
+        List<Miembro> yo = new List<Miembro>();
+        if (grupo.IdUsuarioResponsable == idUsuario)
+        {
+            ViewBag.MarcaResponsable = "Vos";
+        }
+        else
+        {
+            Miembro? miembro = _bd.ObtenerMiembro(grupo.IdGrupo, idUsuario);
+            if (miembro != null)
+            {
+                yo.Add(miembro);
+            }
+        }
+
+        List<Miembro> otros = _bd.ObtenerOtrosMiembrosDelGrupo(grupo.IdGrupo, idUsuario);
+        ViewBag.Yo = yo;
+        ViewBag.Miembros = otros;
+        if (yo.Count + otros.Count == 0)
+        {
+            ViewBag.SinMiembros = "Todavía no hay nadie más en el grupo.";
+        }
     }
 
     private void CargarUsuarioEnLaVista(string nombreUsuario)
