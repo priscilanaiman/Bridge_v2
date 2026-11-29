@@ -32,4 +32,12 @@ public class Mensaje
             return FechaHora.ToString("dd/MM HH:mm");
         }
     }
+
+    public string NombreCompleto
+    {
+        get
+        {
+            return Nombre + " " + Apellido;
+        }
+    }
 }

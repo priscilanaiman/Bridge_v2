@@ -14,4 +14,12 @@ public class Usuario
             return (Nombre.Substring(0, 1) + Apellido.Substring(0, 1)).ToUpper();
         }
     }
+
+    public string NombreCompleto
+    {
+        get
+        {
+            return Nombre + " " + Apellido;
+        }
+    }
 }

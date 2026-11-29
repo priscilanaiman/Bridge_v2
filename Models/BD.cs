@@ -307,4 +307,19 @@ public class BD
         }
         return registrosAfectados > 0;
     }
+
+    public bool EnviarMensajeDeSistema(int idGrupo, string texto)
+    {
+        int registrosAfectados = 0;
+        using (SqlConnection connection = new SqlConnection(_connectionString))
+        {
+            string storedProcedure = "EnviarMensajeDeSistema";
+            registrosAfectados = connection.Execute(
+                storedProcedure,
+                new { IdGrupo = idGrupo, Texto = texto, FechaHora = DateTime.Now },
+                commandType: CommandType.StoredProcedure
+            );
+        }
+        return registrosAfectados > 0;
+    }
 }

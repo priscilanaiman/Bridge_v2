@@ -282,3 +282,14 @@ BEGIN
     END
 END
 GO
+
+CREATE PROCEDURE EnviarMensajeDeSistema
+    @IdGrupo INT,
+    @Texto NVARCHAR(1000),
+    @FechaHora DATETIME
+AS
+BEGIN
+    INSERT INTO Mensajes (IdGrupo, IdUsuario, Texto, FechaHora)
+    VALUES (@IdGrupo, NULL, @Texto, @FechaHora)
+END
+GO
