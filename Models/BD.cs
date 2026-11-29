@@ -277,4 +277,34 @@ public class BD
         }
         return registrosAfectados > 0;
     }
+
+    public List<Mensaje> ObtenerMensajesDelGrupo(int idGrupo)
+    {
+        List<Mensaje> mensajes = new List<Mensaje>();
+        using (SqlConnection connection = new SqlConnection(_connectionString))
+        {
+            string storedProcedure = "ObtenerMensajesDelGrupo";
+            mensajes = connection.Query<Mensaje>(
+                storedProcedure,
+                new { IdGrupo = idGrupo },
+                commandType: CommandType.StoredProcedure
+            ).ToList();
+        }
+        return mensajes;
+    }
+
+    public bool EnviarMensaje(int idGrupo, int idUsuario, string texto)
+    {
+        int registrosAfectados = 0;
+        using (SqlConnection connection = new SqlConnection(_connectionString))
+        {
+            string storedProcedure = "EnviarMensaje";
+            registrosAfectados = connection.Execute(
+                storedProcedure,
+                new { IdGrupo = idGrupo, IdUsuario = idUsuario, Texto = texto, FechaHora = DateTime.Now },
+                commandType: CommandType.StoredProcedure
+            );
+        }
+        return registrosAfectados > 0;
+    }
 }
