@@ -217,4 +217,19 @@ public class BD
         }
         return registrosAfectados > 0;
     }
+
+    public bool EliminarGrupo(int idGrupo, int idUsuario)
+    {
+        int registrosAfectados = 0;
+        using (SqlConnection connection = new SqlConnection(_connectionString))
+        {
+            string storedProcedure = "EliminarGrupo";
+            registrosAfectados = connection.Execute(
+                storedProcedure,
+                new { IdGrupo = idGrupo, IdUsuario = idUsuario },
+                commandType: CommandType.StoredProcedure
+            );
+        }
+        return registrosAfectados > 0;
+    }
 }

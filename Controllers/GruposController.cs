@@ -105,6 +105,60 @@ public class GruposController : Controller
         return View();
     }
 
+    public IActionResult Eliminar(int id)
+    {
+        string? idUsuario = HttpContext.Session.GetString("IdUsuario");
+        string? nombreUsuario = HttpContext.Session.GetString("Nombre");
+        if (idUsuario == null || nombreUsuario == null)
+        {
+            return RedirectToAction("Login", "Sesiones");
+        }
+
+        Grupo? grupo = _bd.ObtenerGrupo(id, int.Parse(idUsuario));
+        if (grupo == null)
+        {
+            return RedirectToAction("Index", "Inicio");
+        }
+        if (grupo.IdUsuarioResponsable != int.Parse(idUsuario))
+        {
+            return RedirectToAction("Ver", new { id = grupo.IdGrupo });
+        }
+
+        List<Miembro> otrosMiembros = _bd.ObtenerOtrosMiembrosDelGrupo(grupo.IdGrupo, int.Parse(idUsuario));
+        CargarUsuarioEnLaVista(nombreUsuario);
+        ViewBag.Grupo = grupo;
+        if (otrosMiembros.Count == 0)
+        {
+            ViewBag.AvisoMiembros = "Sos la única persona del grupo.";
+        }
+        else if (otrosMiembros.Count == 1)
+        {
+            ViewBag.AvisoMiembros = "La otra persona del grupo va a dejar de verlo.";
+        }
+        else
+        {
+            ViewBag.AvisoMiembros = "Las otras " + otrosMiembros.Count + " personas del grupo van a dejar de verlo.";
+        }
+        return View();
+    }
+
+    [HttpPost]
+    public IActionResult ConfirmarEliminacion(int id)
+    {
+        string? idUsuario = HttpContext.Session.GetString("IdUsuario");
+        if (idUsuario == null)
+        {
+            return RedirectToAction("Login", "Sesiones");
+        }
+
+        if (_bd.EliminarGrupo(id, int.Parse(idUsuario)))
+        {
+            HttpContext.Session.Remove("IdGrupo");
+            return RedirectToAction("Index", "Inicio");
+        }
+        return RedirectToAction("Ver", new { id = id });
+    }
+
     private string? ValidarDatosDelAdultoMayor(string? nombre, string? apellido, DateTime? fechaNacimiento)
     {
         if (nombre == null)

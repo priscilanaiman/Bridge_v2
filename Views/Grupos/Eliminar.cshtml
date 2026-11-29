@@ -1,0 +1,26 @@
+@{
+    ViewData["Title"] = "Eliminar grupo";
+    Layout = "_LayoutGrupo";
+}
+
+<div class="page-head">
+    <div class="grow">
+        <div class="eyebrow">Grupo de @ViewBag.Grupo.Nombre @ViewBag.Grupo.Apellido</div>
+        <h1 class="page-title">Eliminar grupo</h1>
+    </div>
+</div>
+<form class="card wizard-card" action='@Url.Action("ConfirmarEliminacion", "Grupos")' method="post">
+    <input type="hidden" name="id" value="@ViewBag.Grupo.IdGrupo">
+    <h2 class="section-title">¿Querés eliminar el grupo de @ViewBag.Grupo.Nombre @ViewBag.Grupo.Apellido?</h2>
+    <div class="alert">
+        <span class="icon-badge crit"><span class="icono icono-alerta" aria-hidden="true"></span></span>
+        <div class="grow">
+            <h3>No se puede deshacer</h3>
+            <p class="small">Se borran el grupo, sus miembros y los datos de @ViewBag.Grupo.Nombre. @ViewBag.AvisoMiembros</p>
+        </div>
+    </div>
+    <div class="actions separados acciones-formulario">
+        <a class="btn ghost" href='@Url.Action("Editar", "Grupos", new { id = ViewBag.Grupo.IdGrupo })'>Cancelar</a>
+        <button class="btn danger" type="submit">Eliminar</button>
+    </div>
+</form>
