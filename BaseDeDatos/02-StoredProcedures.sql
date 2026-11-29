@@ -189,3 +189,17 @@ BEGIN
     WHERE IdAdultoMayor = @IdAdultoMayor
 END
 GO
+
+CREATE PROCEDURE TransferirResponsable
+    @IdGrupo INT,
+    @IdUsuario INT,
+    @IdUsuarioNuevoResponsable INT
+AS
+BEGIN
+    IF EXISTS (SELECT * FROM Miembros WHERE IdGrupo = @IdGrupo AND IdUsuario = @IdUsuarioNuevoResponsable)
+    BEGIN
+        UPDATE Grupos SET IdUsuarioResponsable = @IdUsuarioNuevoResponsable
+        WHERE IdGrupo = @IdGrupo AND IdUsuarioResponsable = @IdUsuario
+    END
+END
+GO
