@@ -168,3 +168,24 @@ BEGIN
     END
 END
 GO
+
+CREATE PROCEDURE EditarGrupo
+    @IdGrupo INT,
+    @IdUsuario INT,
+    @Nombre VARCHAR(50),
+    @Apellido VARCHAR(50),
+    @FechaNacimiento DATE,
+    @CondicionSalud VARCHAR(500)
+AS
+BEGIN
+    DECLARE @IdAdultoMayor INT
+
+    SELECT @IdAdultoMayor = IdAdultoMayor
+    FROM Grupos
+    WHERE IdGrupo = @IdGrupo AND IdUsuarioResponsable = @IdUsuario
+
+    UPDATE AdultosMayores
+    SET Nombre = @Nombre, Apellido = @Apellido, FechaNacimiento = @FechaNacimiento, CondicionSalud = @CondicionSalud
+    WHERE IdAdultoMayor = @IdAdultoMayor
+END
+GO
