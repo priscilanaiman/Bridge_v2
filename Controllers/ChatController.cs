@@ -58,18 +58,22 @@ public class ChatController : Controller
     {
         foreach (Mensaje mensaje in mensajes)
         {
-            if (mensaje.IdUsuario == idUsuario)
+            if (mensaje.IdUsuario == null)
+            {
+                mensaje.Clase = "sistema";
+            }
+            else if (mensaje.IdUsuario == idUsuario)
             {
                 mensaje.Clase = "mine";
                 mensaje.Autor = "Vos";
             }
             else if (mensaje.Rol == null)
             {
-                mensaje.Autor = mensaje.Nombre + " " + mensaje.Apellido + " · Ya no está en el grupo";
+                mensaje.Autor = mensaje.NombreCompleto + " · Ya no está en el grupo";
             }
             else
             {
-                mensaje.Autor = mensaje.Nombre + " " + mensaje.Apellido + " · " + mensaje.Rol;
+                mensaje.Autor = mensaje.NombreCompleto + " · " + mensaje.Rol;
             }
         }
     }

@@ -37,6 +37,7 @@ public class GruposController : Controller
         if (error == null && nombre != null && apellido != null && fechaNacimiento != null && rol != null)
         {
             int idGrupo = _bd.CrearGrupo(int.Parse(idUsuario), nombre, apellido, fechaNacimiento.Value, condicionSalud, rol);
+            AvisarGrupoCreado(idGrupo, int.Parse(idUsuario), nombre);
             return RedirectToAction("Ver", new { id = idGrupo });
         }
 
@@ -94,7 +95,10 @@ public class GruposController : Controller
         string? error = ValidarDatosDelAdultoMayor(nombre, apellido, fechaNacimiento);
         if (error == null && nombre != null && apellido != null && fechaNacimiento != null)
         {
-            _bd.EditarGrupo(grupo.IdGrupo, int.Parse(idUsuario), nombre, apellido, fechaNacimiento.Value, condicionSalud);
+            if (_bd.EditarGrupo(grupo.IdGrupo, int.Parse(idUsuario), nombre, apellido, fechaNacimiento.Value, condicionSalud))
+            {
+                AvisarDatosEditados(grupo.IdGrupo, int.Parse(idUsuario), nombre);
+            }
             return RedirectToAction("Ver", new { id = grupo.IdGrupo });
         }
 
@@ -287,6 +291,7 @@ public class GruposController : Controller
             }
             else
             {
+                AvisarMiembroAgregado(grupo.IdGrupo, int.Parse(idUsuario), usuario, rol);
                 return RedirectToAction("Miembros", new { id = grupo.IdGrupo });
             }
         }
@@ -315,7 +320,12 @@ public class GruposController : Controller
         bool esSuPropioRol = idUsuarioMiembro == int.Parse(idUsuario);
         if (rol != null && (esResponsable || esSuPropioRol))
         {
-            _bd.CambiarRolDelMiembro(grupo.IdGrupo, idUsuarioMiembro, rol);
+            Miembro? miembro = _bd.ObtenerMiembro(grupo.IdGrupo, idUsuarioMiembro);
+            bool cambiaDeRol = miembro != null && miembro.Rol != rol;
+            if (cambiaDeRol && miembro != null && _bd.CambiarRolDelMiembro(grupo.IdGrupo, idUsuarioMiembro, rol))
+            {
+                AvisarCambioDeRol(grupo.IdGrupo, int.Parse(idUsuario), miembro, rol);
+            }
         }
         return RedirectToAction("Miembros", new { id = grupo.IdGrupo });
     }
@@ -337,7 +347,11 @@ public class GruposController : Controller
 
         if (grupo.IdUsuarioResponsable == int.Parse(idUsuario))
         {
-            _bd.QuitarMiembroDelGrupo(grupo.IdGrupo, idUsuarioMiembro);
+            Miembro? quitado = _bd.ObtenerMiembro(grupo.IdGrupo, idUsuarioMiembro);
+            if (quitado != null && _bd.QuitarMiembroDelGrupo(grupo.IdGrupo, idUsuarioMiembro))
+            {
+                AvisarMiembroQuitado(grupo.IdGrupo, int.Parse(idUsuario), quitado);
+            }
         }
         return RedirectToAction("Miembros", new { id = grupo.IdGrupo });
     }
@@ -379,7 +393,11 @@ public class GruposController : Controller
             return RedirectToAction("Login", "Sesiones");
         }
 
-        _bd.TransferirResponsable(id, int.Parse(idUsuario), idUsuarioMiembro);
+        Miembro? nuevoResponsable = _bd.ObtenerMiembro(id, idUsuarioMiembro);
+        if (nuevoResponsable != null && _bd.TransferirResponsable(id, int.Parse(idUsuario), idUsuarioMiembro))
+        {
+            AvisarTransferenciaDeResponsable(id, int.Parse(idUsuario), nuevoResponsable);
+        }
         return RedirectToAction("Miembros", new { id = id });
     }
 
@@ -394,6 +412,7 @@ public class GruposController : Controller
 
         if (_bd.QuitarMiembroDelGrupo(id, int.Parse(idUsuario)))
         {
+            AvisarSalidaDelGrupo(id, int.Parse(idUsuario));
             HttpContext.Session.Remove("IdGrupo");
             return RedirectToAction("Index", "Inicio");
         }
@@ -452,6 +471,58 @@ public class GruposController : Controller
         roles.Add("Cuidador/a");
         roles.Add("Otros");
         return roles;
+    }
+
+    private void AvisarGrupoCreado(int idGrupo, int idUsuario, string nombreAdultoMayor)
+    {
+        _bd.EnviarMensajeDeSistema(idGrupo, ObtenerNombreCompleto(idUsuario) + " creó el grupo de cuidado de " + nombreAdultoMayor);
+    }
+
+    private void AvisarDatosEditados(int idGrupo, int idUsuario, string nombreAdultoMayor)
+    {
+        _bd.EnviarMensajeDeSistema(idGrupo, ObtenerNombreCompleto(idUsuario) + " actualizó los datos de " + nombreAdultoMayor);
+    }
+
+    private void AvisarMiembroAgregado(int idGrupo, int idUsuario, Usuario agregado, string rol)
+    {
+        _bd.EnviarMensajeDeSistema(idGrupo, ObtenerNombreCompleto(idUsuario) + " agregó a " + agregado.NombreCompleto + " como " + rol);
+    }
+
+    private void AvisarMiembroQuitado(int idGrupo, int idUsuario, Miembro quitado)
+    {
+        _bd.EnviarMensajeDeSistema(idGrupo, ObtenerNombreCompleto(idUsuario) + " quitó a " + quitado.NombreCompleto + " del grupo");
+    }
+
+    private void AvisarSalidaDelGrupo(int idGrupo, int idUsuario)
+    {
+        _bd.EnviarMensajeDeSistema(idGrupo, ObtenerNombreCompleto(idUsuario) + " salió del grupo");
+    }
+
+    private void AvisarCambioDeRol(int idGrupo, int idUsuario, Miembro miembro, string rol)
+    {
+        if (miembro.IdUsuario == idUsuario)
+        {
+            _bd.EnviarMensajeDeSistema(idGrupo, miembro.NombreCompleto + " ahora es " + rol);
+        }
+        else
+        {
+            _bd.EnviarMensajeDeSistema(idGrupo, ObtenerNombreCompleto(idUsuario) + " cambió el rol de " + miembro.NombreCompleto + " a " + rol);
+        }
+    }
+
+    private void AvisarTransferenciaDeResponsable(int idGrupo, int idUsuario, Miembro nuevoResponsable)
+    {
+        _bd.EnviarMensajeDeSistema(idGrupo, ObtenerNombreCompleto(idUsuario) + " le pasó el rol de responsable a " + nuevoResponsable.NombreCompleto);
+    }
+
+    private string ObtenerNombreCompleto(int idUsuario)
+    {
+        Usuario? usuario = _bd.ObtenerUsuario(idUsuario);
+        if (usuario == null)
+        {
+            return "";
+        }
+        return usuario.NombreCompleto;
     }
 
     private void CargarUsuarioEnLaVista(string nombreUsuario)
