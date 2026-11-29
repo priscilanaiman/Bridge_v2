@@ -567,3 +567,4 @@ a.group-btn { color: var(--ink); text-decoration: none; }
 .input.sm { width: auto; padding: 7px 12px; font-size: 13px; }
 .chip:empty { display: none; }
 .grupo-datos strong .chip { margin-left: 6px; vertical-align: 2px; }
+.btn:disabled { opacity: .45; cursor: default; filter: none; }
