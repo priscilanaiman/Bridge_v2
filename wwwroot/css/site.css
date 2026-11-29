@@ -497,6 +497,7 @@ html { scroll-behavior: smooth; }
 .icono-campana { -webkit-mask-image: url("../img/iconos/campana.svg"); mask-image: url("../img/iconos/campana.svg"); }
 .icono-cerrar { -webkit-mask-image: url("../img/iconos/cerrar.svg"); mask-image: url("../img/iconos/cerrar.svg"); }
 .icono-chat { -webkit-mask-image: url("../img/iconos/chat.svg"); mask-image: url("../img/iconos/chat.svg"); }
+.icono-enviar { -webkit-mask-image: url("../img/iconos/enviar.svg"); mask-image: url("../img/iconos/enviar.svg"); }
 .icono-check { -webkit-mask-image: url("../img/iconos/check.svg"); mask-image: url("../img/iconos/check.svg"); }
 .icono-chispa { -webkit-mask-image: url("../img/iconos/chispa.svg"); mask-image: url("../img/iconos/chispa.svg"); }
 .icono-corazon { -webkit-mask-image: url("../img/iconos/corazon.svg"); mask-image: url("../img/iconos/corazon.svg"); }
@@ -575,3 +576,7 @@ a.avatar { text-decoration: none; }
 .aviso-ok { color: var(--ok); background: var(--ok-bg); font-weight: 600; font-size: 14px; padding: 12px 16px; border-radius: 12px; display: flex; gap: 8px; align-items: center; }
 .aviso-ok:empty { display: none; }
 .aviso-ok::before { content: ""; width: 16px; height: 16px; flex: none; background-color: currentColor; -webkit-mask: url("../img/iconos/check.svg") no-repeat center / contain; mask: url("../img/iconos/check.svg") no-repeat center / contain; }
+.msg.mine .avatar { display: none; }
+.bubble p { white-space: pre-wrap; }
+.composer .chat-formulario { border-radius: 24px; align-items: flex-end; }
+.chat-formulario textarea { flex: 1; min-width: 0; border: 0; background: none; padding: 8px; outline: none; resize: none; line-height: 1.4; }

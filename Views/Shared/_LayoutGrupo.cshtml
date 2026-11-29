@@ -25,7 +25,7 @@
                 </div>
                 <nav class="nav-group" aria-label="Secciones del grupo">
                     <a class="nav-link" href='@Url.Action("Ver", "Grupos", new { id = ViewBag.Grupo.IdGrupo })' aria-current="@ViewBag.SeccionInicio"><span class="icono icono-casa" aria-hidden="true"></span><span>Inicio</span></a>
-                    <span class="nav-link deshabilitado"><span class="icono icono-chat" aria-hidden="true"></span><span>Chat</span><small class="proximamente">Próximamente</small></span>
+                    <a class="nav-link" href='@Url.Action("Index", "Chat", new { id = ViewBag.Grupo.IdGrupo })' aria-current="@ViewBag.SeccionChat"><span class="icono icono-chat" aria-hidden="true"></span><span>Chat</span></a>
                     <span class="nav-link deshabilitado"><span class="icono icono-calendario" aria-hidden="true"></span><span>Agenda</span><small class="proximamente">Próximamente</small></span>
                     <span class="nav-link deshabilitado"><span class="icono icono-pastilla" aria-hidden="true"></span><span>Medicación</span><small class="proximamente">Próximamente</small></span>
                 </nav>
@@ -59,7 +59,7 @@
             <nav class="bottomnav" aria-label="Navegación principal">
                 <div class="bottomnav-inner cuatro-secciones">
                     <a href='@Url.Action("Ver", "Grupos", new { id = ViewBag.Grupo.IdGrupo })' aria-current="@ViewBag.SeccionInicio"><span class="icono icono-casa icono-lg" aria-hidden="true"></span><span>Inicio</span></a>
-                    <span class="deshabilitado"><span class="icono icono-chat icono-lg" aria-hidden="true"></span><span>Chat</span></span>
+                    <a href='@Url.Action("Index", "Chat", new { id = ViewBag.Grupo.IdGrupo })' aria-current="@ViewBag.SeccionChat"><span class="icono icono-chat icono-lg" aria-hidden="true"></span><span>Chat</span></a>
                     <span class="deshabilitado"><span class="icono icono-calendario icono-lg" aria-hidden="true"></span><span>Agenda</span></span>
                     <span class="deshabilitado"><span class="icono icono-pastilla icono-lg" aria-hidden="true"></span><span>Medicación</span></span>
                 </div>
