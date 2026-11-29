@@ -221,3 +221,35 @@ BEGIN
     END
 END
 GO
+
+CREATE PROCEDURE ObtenerUsuario
+    @IdUsuario INT
+AS
+BEGIN
+    SELECT IdUsuario, Nombre, Apellido, Email
+    FROM Usuarios
+    WHERE IdUsuario = @IdUsuario
+END
+GO
+
+CREATE PROCEDURE EditarMisDatos
+    @IdUsuario INT,
+    @Nombre VARCHAR(50),
+    @Apellido VARCHAR(50)
+AS
+BEGIN
+    UPDATE Usuarios SET Nombre = @Nombre, Apellido = @Apellido
+    WHERE IdUsuario = @IdUsuario
+END
+GO
+
+CREATE PROCEDURE CambiarContrasena
+    @IdUsuario INT,
+    @ContrasenaActual VARCHAR(50),
+    @ContrasenaNueva VARCHAR(50)
+AS
+BEGIN
+    UPDATE Usuarios SET Contrasena = @ContrasenaNueva
+    WHERE IdUsuario = @IdUsuario AND Contrasena = @ContrasenaActual
+END
+GO
