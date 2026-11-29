@@ -94,3 +94,89 @@ BEGIN
     ORDER BY Usuarios.Nombre
 END
 GO
+
+CREATE PROCEDURE ObtenerResponsableDelGrupo
+    @IdGrupo INT
+AS
+BEGIN
+    SELECT Usuarios.IdUsuario, Usuarios.Nombre, Usuarios.Apellido, Miembros.Rol
+    FROM Miembros
+    INNER JOIN Usuarios ON Miembros.IdUsuario = Usuarios.IdUsuario
+    INNER JOIN Grupos ON Miembros.IdGrupo = Grupos.IdGrupo
+    WHERE Miembros.IdGrupo = @IdGrupo AND Miembros.IdUsuario = Grupos.IdUsuarioResponsable
+END
+GO
+
+CREATE PROCEDURE ObtenerMiembro
+    @IdGrupo INT,
+    @IdUsuario INT
+AS
+BEGIN
+    SELECT Usuarios.IdUsuario, Usuarios.Nombre, Usuarios.Apellido, Miembros.Rol
+    FROM Miembros
+    INNER JOIN Usuarios ON Miembros.IdUsuario = Usuarios.IdUsuario
+    WHERE Miembros.IdGrupo = @IdGrupo AND Miembros.IdUsuario = @IdUsuario
+END
+GO
+
+CREATE PROCEDURE ObtenerOtrosMiembrosDelGrupo
+    @IdGrupo INT,
+    @IdUsuario INT
+AS
+BEGIN
+    SELECT Usuarios.IdUsuario, Usuarios.Nombre, Usuarios.Apellido, Miembros.Rol
+    FROM Miembros
+    INNER JOIN Usuarios ON Miembros.IdUsuario = Usuarios.IdUsuario
+    INNER JOIN Grupos ON Miembros.IdGrupo = Grupos.IdGrupo
+    WHERE Miembros.IdGrupo = @IdGrupo AND Miembros.IdUsuario <> Grupos.IdUsuarioResponsable AND Miembros.IdUsuario <> @IdUsuario
+    ORDER BY Usuarios.Nombre
+END
+GO
+
+CREATE PROCEDURE ObtenerUsuarioPorEmail
+    @Email VARCHAR(100)
+AS
+BEGIN
+    SELECT IdUsuario, Nombre, Apellido, Email
+    FROM Usuarios
+    WHERE Email = @Email
+END
+GO
+
+CREATE PROCEDURE AgregarMiembroAlGrupo
+    @IdGrupo INT,
+    @IdUsuario INT,
+    @Rol VARCHAR(20)
+AS
+BEGIN
+    IF NOT EXISTS (SELECT * FROM Miembros WHERE IdGrupo = @IdGrupo AND IdUsuario = @IdUsuario)
+    BEGIN
+        INSERT INTO Miembros (IdGrupo, IdUsuario, Rol)
+        VALUES (@IdGrupo, @IdUsuario, @Rol)
+    END
+END
+GO
+
+CREATE PROCEDURE CambiarRolDelMiembro
+    @IdGrupo INT,
+    @IdUsuario INT,
+    @Rol VARCHAR(20)
+AS
+BEGIN
+    UPDATE Miembros SET Rol = @Rol
+    WHERE IdGrupo = @IdGrupo AND IdUsuario = @IdUsuario
+END
+GO
+
+CREATE PROCEDURE QuitarMiembroDelGrupo
+    @IdGrupo INT,
+    @IdUsuario INT
+AS
+BEGIN
+    IF NOT EXISTS (SELECT * FROM Grupos WHERE IdGrupo = @IdGrupo AND IdUsuarioResponsable = @IdUsuario)
+    BEGIN
+        DELETE FROM Miembros
+        WHERE IdGrupo = @IdGrupo AND IdUsuario = @IdUsuario
+    END
+END
+GO
