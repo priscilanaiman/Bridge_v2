@@ -6,7 +6,7 @@ namespace Bridge.Models;
 
 public class BD
 {
-    private string _connectionString = @"Server=localhost\SQLEXPRESS;DataBase=Bridge;Integrated Security=True;TrustServerCertificate=True;";
+    private string _connectionString = @"Server=localhost;DataBase=Bridge;Integrated Security=True;TrustServerCertificate=True;";
 
     public bool RegistrarUsuario(string nombre, string apellido, string email, string contrasena)
     {
