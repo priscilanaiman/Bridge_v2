@@ -569,3 +569,9 @@ a.group-btn { color: var(--ink); text-decoration: none; }
 .grupo-datos strong .chip { margin-left: 6px; vertical-align: 2px; }
 .btn:disabled { opacity: .45; cursor: default; filter: none; }
 .link-btn:empty { display: none; }
+.me-link { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; border-radius: 12px; }
+.me-link:hover strong { text-decoration: underline; }
+a.avatar { text-decoration: none; }
+.aviso-ok { color: var(--ok); background: var(--ok-bg); font-weight: 600; font-size: 14px; padding: 12px 16px; border-radius: 12px; display: flex; gap: 8px; align-items: center; }
+.aviso-ok:empty { display: none; }
+.aviso-ok::before { content: ""; width: 16px; height: 16px; flex: none; background-color: currentColor; -webkit-mask: url("../img/iconos/check.svg") no-repeat center / contain; mask: url("../img/iconos/check.svg") no-repeat center / contain; }

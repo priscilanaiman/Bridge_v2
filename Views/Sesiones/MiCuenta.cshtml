@@ -1,0 +1,57 @@
+@{
+    ViewData["Title"] = "Mi cuenta";
+    Layout = "_LayoutPrivado";
+}
+
+<div class="page-head">
+    <div class="grow">
+        <div class="eyebrow">Tu cuenta</div>
+        <h1 class="page-title">Mi cuenta</h1>
+    </div>
+</div>
+<p class="aviso-ok" role="status">@ViewBag.Mensaje</p>
+<form class="card wizard-card" action='@Url.Action("EditarMisDatos", "Sesiones")' method="post" novalidate>
+    <h2 class="section-title">Datos personales</h2>
+    <div class="form-grid">
+        <div class="field">
+            <label for="mc-nombre">Nombre</label>
+            <input id="mc-nombre" class="input" type="text" name="nombre" value="@ViewBag.NombreUsuario" autocomplete="given-name">
+        </div>
+        <div class="field">
+            <label for="mc-apellido">Apellido</label>
+            <input id="mc-apellido" class="input" type="text" name="apellido" value="@ViewBag.Apellido" autocomplete="family-name">
+        </div>
+    </div>
+    <div class="field">
+        <label for="mc-email">Email</label>
+        <input id="mc-email" class="input" type="email" value="@ViewBag.Email" disabled>
+    </div>
+    <p class="form-error" role="alert">@ViewBag.ErrorDatos</p>
+    <div class="actions">
+        <button class="btn" type="submit">Guardar</button>
+    </div>
+</form>
+<form class="card wizard-card" action='@Url.Action("CambiarContrasena", "Sesiones")' method="post" novalidate>
+    <h2 class="section-title">Contraseña</h2>
+    <div class="field">
+        <label for="mc-actual">Contraseña actual</label>
+        <input id="mc-actual" class="input" type="password" name="contrasenaActual" autocomplete="current-password">
+    </div>
+    <div class="form-grid">
+        <div class="field">
+            <label for="mc-nueva">Contraseña nueva</label>
+            <input id="mc-nueva" class="input" type="password" name="contrasenaNueva" autocomplete="new-password">
+        </div>
+        <div class="field">
+            <label for="mc-repetir">Repetí la contraseña nueva</label>
+            <input id="mc-repetir" class="input" type="password" name="repetirContrasena" autocomplete="new-password">
+        </div>
+    </div>
+    <p class="form-error" role="alert">@ViewBag.ErrorContrasena</p>
+    <div class="actions">
+        <button class="btn" type="submit">Cambiar contraseña</button>
+    </div>
+</form>
+<div class="actions">
+    <a class="btn ghost" href='@Url.Action("Index", "Inicio")'>Volver a mis grupos</a>
+</div>

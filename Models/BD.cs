@@ -232,4 +232,49 @@ public class BD
         }
         return registrosAfectados > 0;
     }
+
+    public Usuario? ObtenerUsuario(int idUsuario)
+    {
+        Usuario? usuario = null;
+        using (SqlConnection connection = new SqlConnection(_connectionString))
+        {
+            string storedProcedure = "ObtenerUsuario";
+            usuario = connection.QueryFirstOrDefault<Usuario>(
+                storedProcedure,
+                new { IdUsuario = idUsuario },
+                commandType: CommandType.StoredProcedure
+            );
+        }
+        return usuario;
+    }
+
+    public bool EditarMisDatos(int idUsuario, string nombre, string apellido)
+    {
+        int registrosAfectados = 0;
+        using (SqlConnection connection = new SqlConnection(_connectionString))
+        {
+            string storedProcedure = "EditarMisDatos";
+            registrosAfectados = connection.Execute(
+                storedProcedure,
+                new { IdUsuario = idUsuario, Nombre = nombre, Apellido = apellido },
+                commandType: CommandType.StoredProcedure
+            );
+        }
+        return registrosAfectados > 0;
+    }
+
+    public bool CambiarContrasena(int idUsuario, string contrasenaActual, string contrasenaNueva)
+    {
+        int registrosAfectados = 0;
+        using (SqlConnection connection = new SqlConnection(_connectionString))
+        {
+            string storedProcedure = "CambiarContrasena";
+            registrosAfectados = connection.Execute(
+                storedProcedure,
+                new { IdUsuario = idUsuario, ContrasenaActual = contrasenaActual, ContrasenaNueva = contrasenaNueva },
+                commandType: CommandType.StoredProcedure
+            );
+        }
+        return registrosAfectados > 0;
+    }
 }
