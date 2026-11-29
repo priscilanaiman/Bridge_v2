@@ -100,6 +100,136 @@ public class GruposController : Controller
         return View();
     }
 
+    public IActionResult Miembros(int id)
+    {
+        string? idUsuario = HttpContext.Session.GetString("IdUsuario");
+        string? nombreUsuario = HttpContext.Session.GetString("Nombre");
+        if (idUsuario == null || nombreUsuario == null)
+        {
+            return RedirectToAction("Login", "Sesiones");
+        }
+
+        Grupo? grupo = _bd.ObtenerGrupo(id, int.Parse(idUsuario));
+        if (grupo == null)
+        {
+            return RedirectToAction("Index", "Inicio");
+        }
+
+        return MostrarMiembros(grupo, int.Parse(idUsuario), nombreUsuario);
+    }
+
+    [HttpPost]
+    public IActionResult AgregarMiembro(int id, string? email, string? rol)
+    {
+        string? idUsuario = HttpContext.Session.GetString("IdUsuario");
+        string? nombreUsuario = HttpContext.Session.GetString("Nombre");
+        if (idUsuario == null || nombreUsuario == null)
+        {
+            return RedirectToAction("Login", "Sesiones");
+        }
+
+        Grupo? grupo = _bd.ObtenerGrupo(id, int.Parse(idUsuario));
+        if (grupo == null)
+        {
+            return RedirectToAction("Index", "Inicio");
+        }
+        if (grupo.IdUsuarioResponsable != int.Parse(idUsuario))
+        {
+            return RedirectToAction("Miembros", new { id = grupo.IdGrupo });
+        }
+
+        string error;
+        if (email == null)
+        {
+            error = "Falta el email.";
+        }
+        else if (rol == null)
+        {
+            error = "Elegí qué es de " + grupo.Nombre + ".";
+        }
+        else
+        {
+            Usuario? usuario = _bd.ObtenerUsuarioPorEmail(email);
+            if (usuario == null)
+            {
+                error = "No hay ninguna cuenta con ese email. Pedile que se registre en Bridge y volvé a intentar.";
+            }
+            else if (!_bd.AgregarMiembroAlGrupo(grupo.IdGrupo, usuario.IdUsuario, rol))
+            {
+                error = usuario.Nombre + " ya está en el grupo.";
+            }
+            else
+            {
+                return RedirectToAction("Miembros", new { id = grupo.IdGrupo });
+            }
+        }
+
+        ViewBag.Error = error;
+        ViewBag.Email = email;
+        return MostrarMiembros(grupo, int.Parse(idUsuario), nombreUsuario);
+    }
+
+    [HttpPost]
+    public IActionResult CambiarRol(int id, int idUsuarioMiembro, string? rol)
+    {
+        string? idUsuario = HttpContext.Session.GetString("IdUsuario");
+        if (idUsuario == null)
+        {
+            return RedirectToAction("Login", "Sesiones");
+        }
+
+        Grupo? grupo = _bd.ObtenerGrupo(id, int.Parse(idUsuario));
+        if (grupo == null)
+        {
+            return RedirectToAction("Index", "Inicio");
+        }
+
+        bool esResponsable = grupo.IdUsuarioResponsable == int.Parse(idUsuario);
+        bool esSuPropioRol = idUsuarioMiembro == int.Parse(idUsuario);
+        if (rol != null && (esResponsable || esSuPropioRol))
+        {
+            _bd.CambiarRolDelMiembro(grupo.IdGrupo, idUsuarioMiembro, rol);
+        }
+        return RedirectToAction("Miembros", new { id = grupo.IdGrupo });
+    }
+
+    [HttpPost]
+    public IActionResult QuitarMiembro(int id, int idUsuarioMiembro)
+    {
+        string? idUsuario = HttpContext.Session.GetString("IdUsuario");
+        if (idUsuario == null)
+        {
+            return RedirectToAction("Login", "Sesiones");
+        }
+
+        Grupo? grupo = _bd.ObtenerGrupo(id, int.Parse(idUsuario));
+        if (grupo == null)
+        {
+            return RedirectToAction("Index", "Inicio");
+        }
+
+        if (grupo.IdUsuarioResponsable == int.Parse(idUsuario))
+        {
+            _bd.QuitarMiembroDelGrupo(grupo.IdGrupo, idUsuarioMiembro);
+        }
+        return RedirectToAction("Miembros", new { id = grupo.IdGrupo });
+    }
+
+    private IActionResult MostrarMiembros(Grupo grupo, int idUsuario, string nombreUsuario)
+    {
+        CargarUsuarioEnLaVista(nombreUsuario);
+        ViewBag.Grupo = grupo;
+        ViewBag.Responsable = _bd.ObtenerResponsableDelGrupo(grupo.IdGrupo);
+        ViewBag.Roles = ObtenerRoles();
+        CargarMiembrosEnLaVista(grupo, idUsuario);
+
+        if (grupo.IdUsuarioResponsable == idUsuario)
+        {
+            return View("AdministrarMiembros");
+        }
+        return RedirectToAction("Ver", new { id = grupo.IdGrupo });
+    }
+
     private void CargarMiembrosEnLaVista(Grupo grupo, int idUsuario)
     {
         List<Miembro> yo = new List<Miembro>();
@@ -123,6 +253,20 @@ public class GruposController : Controller
         {
             ViewBag.SinMiembros = "Todavía no hay nadie más en el grupo.";
         }
+    }
+
+    private List<string> ObtenerRoles()
+    {
+        List<string> roles = new List<string>();
+        roles.Add("Hijo/a");
+        roles.Add("Nieto/a");
+        roles.Add("Sobrino/a");
+        roles.Add("Hermano/a");
+        roles.Add("Esposo/a");
+        roles.Add("Yerno/Nuera");
+        roles.Add("Cuidador/a");
+        roles.Add("Otros");
+        return roles;
     }
 
     private void CargarUsuarioEnLaVista(string nombreUsuario)

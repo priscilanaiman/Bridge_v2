@@ -13,7 +13,10 @@
     <span class="script">Juntos somos puentes</span>
 </section>
 <section class="card">
-    <h2 class="section-title">Responsable</h2>
+    <div class="card-head">
+        <h2 class="section-title">Responsable</h2>
+        <a class="link-btn" href='@Url.Action("Miembros", "Grupos", new { id = ViewBag.Grupo.IdGrupo })'><span class="icono icono-personas icono-sm" aria-hidden="true"></span> Administrar miembros</a>
+    </div>
     <div class="miembro">
         <span class="avatar fondo-celeste" aria-hidden="true">@ViewBag.Responsable.Iniciales</span>
         <span class="grupo-datos">
