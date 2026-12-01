@@ -3,19 +3,19 @@
     Layout = "_LayoutGrupo";
 }
 
-<div class="page-head">
+<section class="page-head">
     <div class="grow">
         <div class="eyebrow">Grupo de @ViewBag.Grupo.Nombre @ViewBag.Grupo.Apellido</div>
         <h1 class="page-title">Miembros</h1>
     </div>
-</div>
-<div class="alert warn">
+</section>
+<section class="alert warn">
     <span class="icon-badge warn"><span class="icono icono-escudo" aria-hidden="true"></span></span>
     <div class="grow">
         <h3>Este grupo lo administra @ViewBag.Responsable.Nombre</h3>
         <p class="small">Solo @ViewBag.Responsable.Nombre, como responsable, puede sumar o quitar personas. Vos podés cambiar tu rol o salir del grupo.</p>
     </div>
-</div>
+</section>
 <section class="card">
     <h2 class="section-title">Responsable</h2>
     <div class="miembro">

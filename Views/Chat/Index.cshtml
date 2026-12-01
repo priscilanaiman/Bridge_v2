@@ -3,15 +3,15 @@
     Layout = "_LayoutGrupo";
 }
 
-<div class="page-head">
+<section class="page-head">
     <div class="grow">
         <div class="eyebrow">Grupo de @ViewBag.Grupo.Nombre @ViewBag.Grupo.Apellido</div>
         <h1 class="page-title">Chat del grupo</h1>
         <p class="page-sub">Todo lo que se cuenta acá queda registrado.</p>
     </div>
-</div>
+</section>
 <p class="muted vacio">@ViewBag.SinMensajes</p>
-<div class="chat" id="chat-lista">
+<section class="chat" id="chat-lista">
     @foreach (Mensaje mensaje in ViewBag.Mensajes)
     {
         <div class="msg @mensaje.Clase">
@@ -22,11 +22,11 @@
             </div>
         </div>
     }
-</div>
-<div class="composer">
+</section>
+<section class="composer">
     <form class="chat-formulario" id="chat-formulario" action='@Url.Action("Enviar", "Chat", new { id = ViewBag.Grupo.IdGrupo })' method="post" autocomplete="off">
         <textarea id="chat-texto" name="texto" rows="1" maxlength="1000" placeholder="Escribí un mensaje" aria-label="Mensaje" required></textarea>
         <button class="btn icon-only" type="submit" aria-label="Enviar"><span class="icono icono-enviar" aria-hidden="true"></span></button>
     </form>
-</div>
+</section>
 <script src="~/js/chat.js" asp-append-version="true"></script>

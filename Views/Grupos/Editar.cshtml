@@ -3,17 +3,17 @@
     Layout = "_LayoutGrupo";
 }
 
-<div class="page-head">
+<section class="page-head">
     <div class="grow">
         <div class="eyebrow">Grupo de @ViewBag.Grupo.Nombre @ViewBag.Grupo.Apellido</div>
         <h1 class="page-title">Editar datos</h1>
         <p class="page-sub">Como responsable, sos quien puede cambiar los datos de la persona que cuidan.</p>
     </div>
-</div>
+</section>
 <form class="card wizard-card" action='@Url.Action("Editar", "Grupos")' method="post" novalidate>
     <input type="hidden" name="id" value="@ViewBag.Grupo.IdGrupo">
     <h2 class="section-title">Datos de la persona</h2>
-    <div class="form-grid">
+    <section class="form-grid">
         <div class="field">
             <label for="gr-nombre">Nombre</label>
             <input id="gr-nombre" class="input" type="text" name="nombre" value="@ViewBag.NombreAdultoMayor" placeholder="Ej.: Elena">
@@ -22,7 +22,7 @@
             <label for="gr-apellido">Apellido</label>
             <input id="gr-apellido" class="input" type="text" name="apellido" value="@ViewBag.Apellido" placeholder="Ej.: Martínez">
         </div>
-    </div>
+    </section>
     <div class="field">
         <label for="gr-nacimiento">Fecha de nacimiento</label>
         <input id="gr-nacimiento" class="input" type="date" name="fechaNacimiento" value="@ViewBag.FechaNacimiento">
