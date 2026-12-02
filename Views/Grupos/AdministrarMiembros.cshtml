@@ -41,7 +41,7 @@
                 <span class="avatar fondo-verde-agua" aria-hidden="true">@miembro.Iniciales</span>
                 <span class="grupo-datos grow">
                     <strong>@miembro.Nombre @miembro.Apellido</strong>
-                    <small>@miembro.Rol</small>
+                    <small>@miembro.nombreRol</small>
                 </span>
                 <form class="miembro-acciones" action='@Url.Action("CambiarRol", "Grupos")' method="post">
                     <input type="hidden" name="id" value="@ViewBag.Grupo.IdGrupo">
@@ -49,7 +49,7 @@
                     <select class="input sm" name="rol" aria-label="Rol de @miembro.Nombre">
                         @foreach (string rol in ViewBag.Roles)
                         {
-                            <option selected="@(rol == miembro.Rol)">@rol</option>
+                            <option selected="@(rol == miembro.nombreRol)">@rol</option>
                         }
                     </select>
                     <button class="btn sm secondary" type="submit">Guardar</button>

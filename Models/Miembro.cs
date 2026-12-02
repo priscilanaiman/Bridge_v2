@@ -5,7 +5,7 @@ public class Miembro
     public int IdUsuario { get; set; }
     public string Nombre { get; set; } = "";
     public string Apellido { get; set; } = "";
-    public string Rol { get; set; } = "";
+    public string nombreRol { get; set; } = "";
 
     public string Iniciales
     {

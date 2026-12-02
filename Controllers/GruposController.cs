@@ -8,10 +8,12 @@ public class GruposController : Controller
     private BD _bd = new BD();
 
     public IActionResult Crear()
-    {
+    { BD bd = new BD();
         string? nombreUsuario = HttpContext.Session.GetString("Nombre");
         if (nombreUsuario == null)
         {
+        ViewBag.Roles = bd.ObtenerRoles();
+            
             return RedirectToAction("Login", "Sesiones");
         }
 
@@ -302,7 +304,7 @@ public class GruposController : Controller
     }
 
     [HttpPost]
-    public IActionResult CambiarRol(int id, int idUsuarioMiembro, string? rol)
+    public IActionResult CambiarRol(int id, int idUsuarioMiembro, string rol)
     {
         string? idUsuario = HttpContext.Session.GetString("IdUsuario");
         if (idUsuario == null)
@@ -321,7 +323,7 @@ public class GruposController : Controller
         if (rol != null && (esResponsable || esSuPropioRol))
         {
             Miembro? miembro = _bd.ObtenerMiembro(grupo.IdGrupo, idUsuarioMiembro);
-            bool cambiaDeRol = miembro != null && miembro.Rol != rol;
+            bool cambiaDeRol = miembro != null && miembro.nombreRol != rol;
             if (cambiaDeRol && miembro != null && _bd.CambiarRolDelMiembro(grupo.IdGrupo, idUsuarioMiembro, rol))
             {
                 AvisarCambioDeRol(grupo.IdGrupo, int.Parse(idUsuario), miembro, rol);
@@ -421,10 +423,11 @@ public class GruposController : Controller
 
     private IActionResult MostrarMiembros(Grupo grupo, int idUsuario, string nombreUsuario)
     {
+        BD bd = new BD();
         CargarUsuarioEnLaVista(nombreUsuario);
         ViewBag.Grupo = grupo;
-        ViewBag.Responsable = _bd.ObtenerResponsableDelGrupo(grupo.IdGrupo);
-        ViewBag.Roles = ObtenerRoles();
+        ViewBag.Responsable = bd.ObtenerResponsableDelGrupo(grupo.IdGrupo);
+        ViewBag.Roles = bd.ObtenerRoles();
         CargarMiembrosEnLaVista(grupo, idUsuario);
 
         if (grupo.IdUsuarioResponsable == idUsuario)
@@ -459,19 +462,7 @@ public class GruposController : Controller
         }
     }
 
-    private List<string> ObtenerRoles()
-    {
-        List<string> roles = new List<string>();
-        roles.Add("Hijo/a");
-        roles.Add("Nieto/a");
-        roles.Add("Sobrino/a");
-        roles.Add("Hermano/a");
-        roles.Add("Esposo/a");
-        roles.Add("Yerno/Nuera");
-        roles.Add("Cuidador/a");
-        roles.Add("Otros");
-        return roles;
-    }
+    
 
     private void AvisarGrupoCreado(int idGrupo, int idUsuario, string nombreAdultoMayor)
     {

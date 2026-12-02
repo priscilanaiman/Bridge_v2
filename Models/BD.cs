@@ -322,4 +322,20 @@ public class BD
         }
         return registrosAfectados > 0;
     }
+       public List<Rol> ObtenerRoles()
+    {
+        List<Rol> roles = new List<Rol>();
+
+        using (SqlConnection connection = new SqlConnection(_connectionString))
+        {
+
+            string storedProcedure = "ObtenerRoles";
+            roles = connection.Query<Rol>(
+                storedProcedure,
+                commandType: CommandType.StoredProcedure
+            ).ToList();
+        }
+        return roles;
+    }
+
 }
