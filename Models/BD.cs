@@ -5,8 +5,8 @@ using Dapper;
 namespace Bridge.Models;
 
 public class BD
-{  // CAMBIAR A localhost
-    private string _connectionString = @"Server=.\SQLEXPRESS;DataBase=Bridge;Integrated Security=True;TrustServerCertificate=True;";
+{  
+    private string _connectionString = @"Server=localhost;DataBase=Bridge;Integrated Security=True;TrustServerCertificate=True;";
 
     public bool RegistrarUsuario(string nombre, string apellido, string email, string contrasena)
     {
