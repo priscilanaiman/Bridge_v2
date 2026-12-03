@@ -12,12 +12,11 @@ public class GruposController : Controller
         string? nombreUsuario = HttpContext.Session.GetString("Nombre");
         if (nombreUsuario == null)
         {
-        ViewBag.Roles = bd.ObtenerRoles();
-            
             return RedirectToAction("Login", "Sesiones");
         }
 
         CargarUsuarioEnLaVista(nombreUsuario);
+        ViewBag.Roles = bd.ObtenerRoles();
         return View();
     }
 
@@ -46,6 +45,7 @@ public class GruposController : Controller
         CargarUsuarioEnLaVista(nombreUsuario);
         ViewBag.Error = error;
         CargarDatosDelAdultoMayorEnLaVista(nombre, apellido, fechaNacimiento, condicionSalud);
+        ViewBag.Roles = _bd.ObtenerRoles();
         return View();
     }
 
@@ -323,7 +323,7 @@ public class GruposController : Controller
         if (rol != null && (esResponsable || esSuPropioRol))
         {
             Miembro? miembro = _bd.ObtenerMiembro(grupo.IdGrupo, idUsuarioMiembro);
-            bool cambiaDeRol = miembro != null && miembro.nombreRol != rol;
+            bool cambiaDeRol = miembro != null && miembro.Rol != rol;
             if (cambiaDeRol && miembro != null && _bd.CambiarRolDelMiembro(grupo.IdGrupo, idUsuarioMiembro, rol))
             {
                 AvisarCambioDeRol(grupo.IdGrupo, int.Parse(idUsuario), miembro, rol);

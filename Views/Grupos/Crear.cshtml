@@ -30,8 +30,9 @@
         <div class="field">
             <label for="gr-rol">Vos sos su…</label>
             <select id="gr-rol" class="input" name="rol">
-                @foreach(string rol in ViewBag.Roles){
-                    <option>@rol</option>
+                @foreach (Rol rol in ViewBag.Roles)
+                {
+                    <option value="@rol.nombreRol">@rol.nombreRol</option>
                 }
             </select>
         </div>
